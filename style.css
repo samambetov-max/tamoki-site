@@ -38,3 +38,30 @@ figure{width:min(94%,415px)}.room figure{width:min(66%,290px)}
 #show img{width:215px;border-radius:32px}#show section{width:100%}#show p{margin-inline:0}
 footer{gap:14px;justify-content:center}footer span{width:100%;text-align:center}
 }
+.brand img,.arena,#show img{height:auto}
+select{background:#20242c;color:#fff;border:1px solid #ffffff38;border-radius:10px;font:inherit;padding:9px;max-width:140px;min-height:44px}
+nav a,footer a,#back{display:inline-flex;align-items:center;min-height:44px}
+h1,h2{overflow-wrap:anywhere}
+main{min-height:clamp(500px,68svh,750px)}
+.cta{gap:12px}.cta span{font-size:15px}
+.rivals,.friends{margin:auto;text-align:center;width:min(90%,1110px);padding:65px 0}
+.rivals{border-top:1px solid #fff2}
+h2{font-size:clamp(30px,4vw,54px);line-height:1.12}
+.rivals p,.friends p{margin:20px auto 32px;max-width:60ch}
+ul{list-style:none;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:15px}
+li{color:#c9ccd3;font-size:15px;overflow-wrap:anywhere}
+li img{display:block;width:100%;height:auto;border-radius:22px;box-shadow:0 12px 24px #0005}
+li strong{display:block;font-size:22px;color:#fff;margin:12px auto 2px}
+li:last-child,li:last-child strong,#show strong{color:#ffd777}
+li:last-child img{outline:2px solid #ffcb4f;box-shadow:0 0 36px #ffb12540}
+#show img{grid-area:1/1}#show p{margin-top:8px}
+dialog{padding:0;border:0;background:#11141b;border-radius:25px;overflow:hidden}
+dialog::backdrop{background:#06080bec}
+video{display:block;height:min(85svh,820px);max-width:88vw}
+#close{position:absolute;top:6px;right:6px;width:44px;height:44px;border-radius:50%;background:#20232d;color:white;font-size:26px;z-index:1}
+footer{border-top:1px solid #fff2}
+@media(max-width:950px){ul{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}}
+@media(max-width:760px){main{min-height:0}.rivals,.friends{padding:40px 0}nav{font-size:14px}select{max-width:118px}#show img{width:min(80%,270px)}.actions{flex-direction:column}.brand{gap:5px}}
+@media(max-width:490px){ul{grid-template-columns:repeat(2,minmax(0,1fr))}header img:first-child{display:none}header img+img{width:86px}nav,header{gap:6px}select{max-width:104px;padding:5px}li strong{font-size:19px}h1{font-size:clamp(34px,10vw,44px)}}
+@media(prefers-reduced-motion:no-preference){.cta{transition:transform .15s,filter .15s}.cta:hover{transform:translateY(-2px)}.cta:active{transform:translateY(1px)}}
+@media(prefers-reduced-motion:reduce){button:active,.cta:active{transform:none}}

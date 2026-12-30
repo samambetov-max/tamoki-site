@@ -1,72 +1,27 @@
-<!doctype html>
-<html lang="en"><head>
+<!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>TAMOKI · Strategy for two</title>
-<meta name="description" content="Race to the opposite side. Place walls, find a better route and challenge a friend in TAMOKI.">
-<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101929">
-<meta property="og:title" content="TAMOKI"><meta property="og:image" content="https://tamoki.app/Arena.png">
-<link rel="icon" href="/Icon.png">
-<link rel="stylesheet" href="/style.css"></head>
-<body>
-<header><a class="brand" href="/" aria-label="TAMOKI"><img src="/Icon.png" alt=""><img width="126" src="/Wordmark.png" alt="TAMOKI"></a>
-<nav><button id="lang" style="background:none;color:inherit;padding:10px 4px">RU</button><a id="help" href="/support.html">Support</a></nav></header>
-<main><section><h1 id="label">Race to the other side.</h1>
-<b dir="ltr" id="code" hidden></b><button type="button" id="copy" hidden></button>
-<p id="info">Move your piece or place a wall. Every turn changes the shortest route across the board.</p>
-<div class="actions"><a class="cta" href="#show" id="more">See how to play ↓</a><span id="availability">Coming to iPhone</span></div>
-</section><figure><img class="arena" src="/Arena.png" alt=""></figure></main>
-<div id="show" hidden><section><h2 id="inside"></h2></section><img id="screen" loading="lazy" alt=""></div>
+<title>TAMOKI — A strategy board game for two on iPhone</title><meta name="description" content="Race across a 9×9 board, block shortcuts and challenge friends online. Replay a turning point with Game Review and take on the Creator in World Rivals.">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#15171e">
+<link rel="canonical" href="https://tamoki.app/en/"><link rel="alternate" hreflang="en" href="https://tamoki.app/en/"><link rel="alternate" hreflang="ru" href="https://tamoki.app/ru/"><link rel="alternate" hreflang="kaa" href="https://tamoki.app/kaa/"><link rel="alternate" hreflang="uz" href="https://tamoki.app/uz/"><link rel="alternate" hreflang="x-default" href="https://tamoki.app/">
+<meta property="og:title" content="TAMOKI — A strategy board game for two on iPhone"><meta property="og:description" content="Race across a 9×9 board, block shortcuts and challenge friends online. Replay a turning point with Game Review and take on the Creator in World Rivals.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://tamoki.app/en/">
+<meta property="og:image" content="https://tamoki.app/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://tamoki.app/share.jpg"><meta name="twitter:title" content="TAMOKI — A strategy board game for two on iPhone"><meta name="twitter:description" content="Race across a 9×9 board, block shortcuts and challenge friends online. Replay a turning point with Game Review and take on the Creator in World Rivals.">
+<link rel="icon" href="/Icon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoGame","name":"TAMOKI","gamePlatform":"iPhone","genre":"Strategy","url":"https://tamoki.app/en/","image":"https://tamoki.app/share.jpg","description":"Race across a 9×9 board, block shortcuts and challenge friends online. Replay a turning point with Game Review and take on the Creator in World Rivals."}</script>
+<script>if(location.search.includes('code=')||location.pathname.match(/^\/[a-f0-9]{7}$/i)){let m=document.createElement('meta');m.name='robots';m.content='noindex,nofollow';document.head.append(m)}</script>
+<link rel="stylesheet" href="/style.css"></head><body>
+<header><a class="brand" href="/en/" aria-label="TAMOKI"><img width="40" height="40" src="/Icon.webp" alt=""><img width="126" height="42" src="/Wordmark.webp" alt="TAMOKI"></a>
+<nav><select aria-label="Language" id="lang"><option value="en" selected>English</option><option value="ru" >Русский</option><option value="kaa" >Qaraqalpaqsha</option><option value="uz" >O‘zbekcha</option></select><a href="/support.html">Support</a></nav></header>
+<main><section><h1 id="label">One move changes everything.</h1>
+<b dir="ltr" id="code" hidden></b><button id="copy" hidden aria-live="polite"></button>
+<p id="info">A strategy game for two. Move your piece or block a shortcut with a wall. Reach the opposite edge first.</p><div class="actions"><button id="play" class="cta" aria-haspopup="dialog"><span aria-hidden="true">▶</span> Watch gameplay</button><span id="availability">Coming soon to the App Store for iPhone</span></div>
+<a id="back" hidden href="/en/">Home</a></section><figure><img class="arena" width="1360" height="906" fetchpriority="high" src="/Arena.webp" alt=""></figure></main>
+<div id="details">
+<section class="rivals"><h2>Can you beat the Creator?</h2><p>Beat five computer rivals to face Azamat, the creator of TAMOKI.</p><ul><li><img alt="" loading="lazy" width="360" height="420" src="/liam.webp"><strong>Liam</strong>Races ahead</li><li><img alt="" loading="lazy" width="360" height="420" src="/maja.webp"><strong>Maja</strong>Keeps exits open</li><li><img alt="" loading="lazy" width="360" height="420" src="/mateo.webp"><strong>Mateo</strong>Attacks with walls</li><li><img alt="" loading="lazy" width="360" height="420" src="/defne.webp"><strong>Defne</strong>Anticipates replies</li><li><img alt="" loading="lazy" width="360" height="420" src="/gabriel.webp"><strong>Gabriel</strong>Checks every barrier</li><li><img alt="" loading="lazy" width="360" height="420" src="/azamat.webp"><strong>Azamat</strong>The Creator</li></ul></section>
+<section id="show"><div><h2>Play. Spot the mistake. Try again.</h2><strong>Played</strong><p>White moved B7 → B8. One step from the finish, but Gold wins next turn.</p><strong>Recommended</strong><p>A horizontal wall at F1–F2 buys a turn. Gold now needs two moves instead of one.</p><p>Replay the position, then ask for a rematch.</p></div><img src="/en-review.webp" loading="lazy" width="570" height="1240" alt="Game Review"></section>
+<section class="friends"><h2>Play online with a friend</h2><p>Open Friends, create a room and share the link. Friendly matches do not affect your rating.</p><button id="share" class="cta" aria-live="polite">Share</button></section>
+</div>
 <footer><span>© Azamat Samambetov</span><a href="/privacy.html">Privacy</a><a href="/deletion.html">Account deletion</a><a href="/contact.html">Contact</a></footer>
-<script>
-
-const strings={"en": ["Room code", "Copy code", "Copied", "Share the seven-character code. It expires in ten minutes. Friendly matches do not change Elo.", "Room unavailable. Check the code or ask for a new invitation.", "Friends", "Join"], "ru": ["Код комнаты", "Скопировать код", "Скопировано", "Поделитесь кодом из семи символов. Он действует 10 минут. Рейтинг не меняется.", "Комната недоступна. Проверьте код или запросите новое приглашение.", "Друзья", "Присоединиться"], "uk": ["Код кімнати", "Копіювати код", "Скопійовано", "Поділіться кодом із 7 символів. Він діє 10 хвилин. Рейтинг не зміниться.", "Кімната недоступна. Перевірте код або попросіть нове запрошення.", "Друзі", "Приєднатися"], "uz": ["Xona kodi", "Kodni nusxalash", "Nusxalandi", "7 belgili kodni ulashing. U 10 daqiqa amal qiladi. Elo o‘zgarmaydi.", "Xona mavjud emas. Kodni tekshiring yoki yangi taklif so‘rang.", "Do‘stlar", "Qo‘shilish"], "kk": ["Бөлме коды", "Кодты көшіру", "Көшірілді", "7 таңбалы кодты бөлісіңіз. Ол 10 минут жарамды. Elo өзгермейді.", "Бөлме қолжетімсіз. Кодты тексеріңіз немесе жаңа шақыру сұраңыз.", "Достар", "Қосылу"], "kaa": ["Бөлме коды", "Кодты көширип алыў", "Көширилди", "7 белгили кодты бөлисиң. Ол 10 минут жарамлы. Elo өзгермейди.", "Бөлмеге кирип болмайды. Кодты тексериң ямаса жаңа шақырыў сораң.", "Дослар", "Қосылыў"], "tr": ["Oda kodu", "Kodu kopyala", "Kopyalandı", "7 karakterli kodu paylaş. 10 dakika geçerli. Elo değişmez.", "Odaya erişilemiyor. Kodu kontrol et veya yeni davet iste.", "Arkadaşlar", "Katıl"], "es": ["Código de sala", "Copiar código", "Copiado", "Comparte el código de 7 caracteres. Caduca en 10 minutos. El Elo no cambia.", "Sala no disponible. Comprueba el código o pide otra invitación.", "Amigos", "Unirse"], "pt-BR": ["Código da sala", "Copiar código", "Copiado", "Compartilhe o código de 7 caracteres. Vale por 10 minutos. Não altera o Elo.", "Sala indisponível. Confira o código ou peça outro convite.", "Amigos", "Entrar"], "fr": ["Code du salon", "Copier le code", "Copié", "Partagez le code de 7 caractères. Valable 10 minutes. Sans effet sur l’Elo.", "Salle indisponible. Vérifiez le code ou demandez une nouvelle invitation.", "Amis", "Rejoindre"], "de": ["Raumcode", "Code kopieren", "Kopiert", "Teile den 7-stelligen Code. Er gilt 10 Minuten. Elo bleibt gleich.", "Raum nicht verfügbar. Prüfe den Code oder bitte um eine neue Einladung.", "Freunde", "Beitreten"], "it": ["Codice stanza", "Copia codice", "Copiato", "Condividi il codice di 7 caratteri. Vale 10 minuti. Elo invariato.", "Stanza non disponibile. Verifica il codice o richiedi un nuovo invito.", "Amici", "Entra"], "pl": ["Kod pokoju", "Kopiuj kod", "Skopiowano", "Udostępnij kod z 7 znaków. Jest ważny 10 minut. Elo się nie zmienia.", "Pokój niedostępny. Sprawdź kod lub poproś o nowe zaproszenie.", "Znajomi", "Dołącz"], "ar": ["رمز الغرفة", "نسخ الرمز", "تم النسخ", "شارك الرمز المكون من ٧ خانات. صلاحيته ١٠ دقائق ولا يتغير التصنيف.", "الغرفة غير متاحة. تحقق من الرمز أو اطلب دعوة جديدة.", "الأصدقاء", "انضمام"], "hi": ["कमरे का कोड", "कोड कॉपी करें", "कॉपी हो गया", "7 अक्षरों का कोड साझा करें। यह 10 मिनट तक मान्य है। Elo नहीं बदलेगा।", "कमरा उपलब्ध नहीं है। कोड जाँचें या नया निमंत्रण माँगें।", "दोस्त", "जुड़ें"], "id": ["Kode ruang", "Salin kode", "Disalin", "Bagikan kode 7 karakter. Berlaku 10 menit. Elo tidak berubah.", "Ruang tidak tersedia. Periksa kode atau minta undangan baru.", "Teman", "Gabung"], "vi": ["Mã phòng", "Sao chép mã", "Đã sao chép", "Chia sẻ mã 7 ký tự. Có hiệu lực 10 phút. Không đổi Elo.", "Phòng không khả dụng. Kiểm tra mã hoặc xin lời mời mới.", "Bạn bè", "Tham gia"], "th": ["รหัสห้อง", "คัดลอกรหัส", "คัดลอกแล้ว", "แชร์รหัส 7 ตัว ใช้ได้ 10 นาที ไม่กระทบ Elo", "เข้าห้องไม่ได้ ตรวจสอบรหัสหรือขอคำเชิญใหม่", "เพื่อน", "เข้าร่วม"], "ja": ["ルームコード", "コードをコピー", "コピーしました", "7文字のコードを共有してください。有効期限は10分でレートは変わりません。", "ルームに入れません。コードを確認するか、招待を送り直してもらってください。", "フレンド", "参加"], "ko": ["방 코드", "코드 복사", "복사됨", "7자리 코드를 공유하세요. 10분 동안 유효하며 점수는 바뀌지 않습니다.", "방에 입장할 수 없습니다. 코드를 확인하거나 새 초대를 요청하세요.", "친구", "참여"], "zh-Hans": ["房间码", "复制房间码", "已复制", "分享 7 位房间码，10 分钟内有效。友谊赛不影响积分。", "房间不可用。请检查房间码或索取新邀请。", "好友", "加入"], "zh-Hant": ["房間代碼", "複製房間代碼", "已複製", "分享 7 位房間代碼，10 分鐘內有效。友誼賽不影響積分。", "無法進入房間。請確認代碼或索取新邀請。", "好友", "加入"]};
-let key=navigator.languages.map(t=>[t,t.startsWith('zh')?(/Hant|TW|HK/.test(t)?'zh-Hant':'zh-Hans'):t.startsWith('pt')?'pt-BR':t.split('-')[0]]).flat().find(k=>strings[k])||'en';
-try{const pref=sessionStorage.getItem('ui');if(['en','ru'].includes(pref))key=pref}catch{}
-document.documentElement.lang=key;document.documentElement.dir=key==='ar'?'rtl':'ltr';
-const [label,copy,done,info,invalid,friend,join]=strings[key],q=new URLSearchParams(location.search),pathCode=location.pathname.match(/^\/([0-9a-f]{7})$/i)?.[1],v=pathCode||q.get('code')||'',el=id=>document.getElementById(id);
-const ru=key==='ru';
-if(ru){
- el('help').textContent='Поддержка';
- el('availability').textContent='Скоро на iPhone';
- document.querySelectorAll('footer a').forEach((a,i)=>a.textContent=['Конфиденциальность','Удаление аккаунта','Контакты'][i]);
-}
-if(location.pathname==='/' && !q.size){
- if(ru){el('label').textContent='Кто первым пройдёт поле 7×7?';el('info').textContent='Цель — первым дойти до противоположного края. За ход можно передвинуть фишку или поставить стену.'}
-}else if(((location.pathname==='/' && q.size===1) || (pathCode && !q.size)) && /^[0-9a-f]{7}$/i.test(v)){
- el('code').hidden=false;
- el('copy').setAttribute('aria-live','polite');
-el('label').textContent=label;el('code').textContent=v.toUpperCase();el('info').textContent=(ru?'В TAMOKI откройте «Друзья» → «Присоединиться» и введите код. Он действует 10 минут. Рейтинг не меняется.':key==='en'?'In TAMOKI, open Friends → Join and enter this code within 10 minutes. Your rating stays the same.':info+' · '+friend+' → '+join);
-if(navigator.clipboard){let b=el('copy');b.hidden=false;b.textContent=copy;b.onclick=async()=>{try{await navigator.clipboard.writeText(v.toUpperCase());b.textContent=done}catch{const r=document.createRange();r.selectNodeContents(el('code'));getSelection().removeAllRanges();getSelection().addRange(r)}}}
-}else {el('label').textContent=invalid;el('info').textContent=''}
-</script><script>
-const home=location.pathname==='/'&&!q.size
-el('lang').textContent=ru?'EN':'RU'
-el('lang').onclick=()=>{try{sessionStorage.setItem('ui',ru?'en':'ru');location.reload()}catch{el('lang').hidden=true}}
-if(!home){
- document.body.className='room'
- el('more').hidden=true
- if(!el('code').hidden)el('availability').hidden=true
- else{el('more').hidden=false;el('more').href='/';el('more').textContent=ru?'На главную':'Back to TAMOKI'}
-}else{
- el('show').hidden=false
- el('inside').textContent=ru?'Как играть':'How to play'
- if(ru)el('more').textContent='Как играть ↓'
- const items=ru?[
- ['Ход или стена','Золотая фишка идёт вверх, белая — вниз. Перекройте сопернику короткий путь, но оставьте хотя бы один проход.'],
- ['Соперники со всего мира','В World Rivals у каждого компьютерного соперника свой стиль. Для матча с другом создайте комнату в разделе «Друзья» и отправьте ссылку.'],
- ['Разбор партии','Найдите переломный ход на графике, сравните свой выбор с рекомендацией и переиграйте позицию перед реваншем.']
- ]:[
- ['Move or block','Gold goes up, white goes down. Use walls to cut off a shortcut, but always leave a path for both players.'],
- ['World Rivals','Face computer opponents with distinct playing styles. To play a friend online, create a room in Friends and share the link.'],
- ['Game Review','Find the turning point on the chart, compare your move with the recommended one and try the position again before a rematch.']]
- const controls=items.map(([title,desc],i)=>{
-  const b=document.createElement('button'),p=document.createElement('p')
-  b.textContent=title;p.textContent=desc;p.id='step'+i;b.setAttribute('aria-controls',p.id)
-  el('inside').parentNode.append(b,p)
-  b.onclick=()=>{controls.forEach(([button,text],j)=>{button.setAttribute('aria-expanded',j===i);text.hidden=j!==i})
-  el('screen').src='/'+(ru?'ru':'en')+'-'+['board','world','review'][i]+'.jpg';el('screen').alt=title}
-  return [b,p]
- })
- controls[0][0].click()
-}
-</script></body></html>
+<dialog aria-label="Watch gameplay"><button aria-label="Close" id="close">×</button><video controls playsinline muted preload="none" aria-label="Watch gameplay" src="/play.mp4"></video></dialog>
+<script>const ui=["In TAMOKI, open Friends → Join and enter this code.", "Room codes expire after 10 minutes. If the room has closed, ask your friend for a new link.", "Link copied"]</script><script src="/app.js"></script></body></html>
