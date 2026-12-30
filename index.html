@@ -1,13 +1,47 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><title>TAMOKI</title>
-<style>body{color:#fff6de;background:radial-gradient(circle at top,#34404b,#11141b 65%);font:18px system-ui;display:grid;place-items:center;min-height:96vh;text-align:center}main{max-width:28rem;padding:1em}h1{font-weight:1000;font-style:italic;color:#ffd86d}b{display:block;font:bold 2em monospace;letter-spacing:.1em;margin:1em}a,button{display:block;width:100%;box-sizing:border-box;margin:14px auto;padding:15px;border-radius:16px;background:#ffcd4b;color:#181514;text-decoration:none;border:none;font:inherit;font-weight:700}button{color:white;background:#303743}button[hidden]{display:none}</style>
-<main><h1>TAMOKI</h1><p id="label"></p><b dir="ltr" id="code"></b><button hidden id="copy"></button><p id="info"></p><a href="https://apps.apple.com/app/id6853443246">App Store ↗</a></main>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TAMOKI · Strategy for two</title>
+<meta name="description" content="Race to the opposite side. Place walls, find a better route and challenge a friend in TAMOKI.">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101929">
+<meta property="og:title" content="TAMOKI"><meta property="og:image" content="https://tamoki.app/Arena.png">
+<link rel="icon" href="/Icon.png">
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 68% 43%,#354963 0,#17263c 42%,#0a101d 85%);color:#fff8e4;font:17px/1.5 system-ui,sans-serif;display:flex;min-height:100svh;flex-direction:column}
+header,main,footer{width:min(90%,1020px);margin:auto}header,footer{display:flex;gap:20px;flex-wrap:wrap;align-items:center;padding:24px 0}header{justify-content:space-between}header img{width:44px;border-radius:13px}a{color:inherit;text-underline-offset:5px}main{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4%}.arena{width:100%;filter:drop-shadow(0 26px 32px #03091766)}h1{margin:0}h1 img{width:min(100%,400px);display:block}p{color:#d4ddeb;max-width:42ch}h2{font-size:clamp(23px,3vw,32px);line-height:1.22;margin:.7em 0}
+#code{display:block;color:#ffdb72;font:bold clamp(32px,6vw,56px) monospace;letter-spacing:.07em;margin:14px 0 22px;user-select:all}
+button,.action{border:none;border-radius:16px;background:linear-gradient(#ffe374,#ffb019);color:#221706;padding:15px 25px;font:inherit;font-weight:750;cursor:pointer;text-decoration:none;box-shadow:0 3px #c5790a}
+button:active{transform:translateY(2px)}:focus-visible{outline:3px solid white;outline-offset:5px}footer{border-top:1px solid #fff2;color:#bbcadc;font-size:14px}footer a,header a{padding:10px 0}
+[hidden]{display:none!important}
+@media(max-width:720px){main{display:flex;flex-direction:column;text-align:center}header,footer{padding:12px 0}footer{gap:4px 16px;justify-content:center}h1 img{width:min(76vw,330px);margin:auto}.arena{width:min(66vw,32vh);margin:15px auto}p{margin:14px auto}header img{width:36px}}
+</style></head>
+<body>
+<header><a href="/" aria-label="TAMOKI"><img src="/Icon.png" alt=""></a><a id="help" href="/support.html">Support</a></header>
+<main><section><h1><img src="/Wordmark.png" alt="TAMOKI"></h1>
+<h2 id="label">One board. Two paths.</h2>
+<b dir="ltr" id="code" hidden></b><button type="button" id="copy" hidden></button>
+<p id="info">Reach the other side first. Move your piece or place a wall to change the race.</p>
+<p id="availability">Coming to iPhone</p>
+</section><img class="arena" src="/Arena.png" alt=""></main>
+<footer><a href="/privacy.html">Privacy</a><a href="/deletion.html">Account deletion</a><a href="/contact.html">Contact</a></footer>
 <script>
+
 const strings={"en": ["Room code", "Copy code", "Copied", "Share the seven-character code. It expires in ten minutes. Friendly matches do not change Elo.", "Room unavailable. Check the code or ask for a new invitation.", "Friends", "Join"], "ru": ["Код комнаты", "Скопировать код", "Скопировано", "Поделитесь кодом из семи символов. Он действует 10 минут. Рейтинг не меняется.", "Комната недоступна. Проверьте код или запросите новое приглашение.", "Друзья", "Присоединиться"], "uk": ["Код кімнати", "Копіювати код", "Скопійовано", "Поділіться кодом із 7 символів. Він діє 10 хвилин. Рейтинг не зміниться.", "Кімната недоступна. Перевірте код або попросіть нове запрошення.", "Друзі", "Приєднатися"], "uz": ["Xona kodi", "Kodni nusxalash", "Nusxalandi", "7 belgili kodni ulashing. U 10 daqiqa amal qiladi. Elo o‘zgarmaydi.", "Xona mavjud emas. Kodni tekshiring yoki yangi taklif so‘rang.", "Do‘stlar", "Qo‘shilish"], "kk": ["Бөлме коды", "Кодты көшіру", "Көшірілді", "7 таңбалы кодты бөлісіңіз. Ол 10 минут жарамды. Elo өзгермейді.", "Бөлме қолжетімсіз. Кодты тексеріңіз немесе жаңа шақыру сұраңыз.", "Достар", "Қосылу"], "kaa": ["Бөлме коды", "Кодты көширип алыў", "Көширилди", "7 белгили кодты бөлисиң. Ол 10 минут жарамлы. Elo өзгермейди.", "Бөлмеге кирип болмайды. Кодты тексериң ямаса жаңа шақырыў сораң.", "Дослар", "Қосылыў"], "tr": ["Oda kodu", "Kodu kopyala", "Kopyalandı", "7 karakterli kodu paylaş. 10 dakika geçerli. Elo değişmez.", "Odaya erişilemiyor. Kodu kontrol et veya yeni davet iste.", "Arkadaşlar", "Katıl"], "es": ["Código de sala", "Copiar código", "Copiado", "Comparte el código de 7 caracteres. Caduca en 10 minutos. El Elo no cambia.", "Sala no disponible. Comprueba el código o pide otra invitación.", "Amigos", "Unirse"], "pt-BR": ["Código da sala", "Copiar código", "Copiado", "Compartilhe o código de 7 caracteres. Vale por 10 minutos. Não altera o Elo.", "Sala indisponível. Confira o código ou peça outro convite.", "Amigos", "Entrar"], "fr": ["Code du salon", "Copier le code", "Copié", "Partagez le code de 7 caractères. Valable 10 minutes. Sans effet sur l’Elo.", "Salle indisponible. Vérifiez le code ou demandez une nouvelle invitation.", "Amis", "Rejoindre"], "de": ["Raumcode", "Code kopieren", "Kopiert", "Teile den 7-stelligen Code. Er gilt 10 Minuten. Elo bleibt gleich.", "Raum nicht verfügbar. Prüfe den Code oder bitte um eine neue Einladung.", "Freunde", "Beitreten"], "it": ["Codice stanza", "Copia codice", "Copiato", "Condividi il codice di 7 caratteri. Vale 10 minuti. Elo invariato.", "Stanza non disponibile. Verifica il codice o richiedi un nuovo invito.", "Amici", "Entra"], "pl": ["Kod pokoju", "Kopiuj kod", "Skopiowano", "Udostępnij kod z 7 znaków. Jest ważny 10 minut. Elo się nie zmienia.", "Pokój niedostępny. Sprawdź kod lub poproś o nowe zaproszenie.", "Znajomi", "Dołącz"], "ar": ["رمز الغرفة", "نسخ الرمز", "تم النسخ", "شارك الرمز المكون من ٧ خانات. صلاحيته ١٠ دقائق ولا يتغير التصنيف.", "الغرفة غير متاحة. تحقق من الرمز أو اطلب دعوة جديدة.", "الأصدقاء", "انضمام"], "hi": ["कमरे का कोड", "कोड कॉपी करें", "कॉपी हो गया", "7 अक्षरों का कोड साझा करें। यह 10 मिनट तक मान्य है। Elo नहीं बदलेगा।", "कमरा उपलब्ध नहीं है। कोड जाँचें या नया निमंत्रण माँगें।", "दोस्त", "जुड़ें"], "id": ["Kode ruang", "Salin kode", "Disalin", "Bagikan kode 7 karakter. Berlaku 10 menit. Elo tidak berubah.", "Ruang tidak tersedia. Periksa kode atau minta undangan baru.", "Teman", "Gabung"], "vi": ["Mã phòng", "Sao chép mã", "Đã sao chép", "Chia sẻ mã 7 ký tự. Có hiệu lực 10 phút. Không đổi Elo.", "Phòng không khả dụng. Kiểm tra mã hoặc xin lời mời mới.", "Bạn bè", "Tham gia"], "th": ["รหัสห้อง", "คัดลอกรหัส", "คัดลอกแล้ว", "แชร์รหัส 7 ตัว ใช้ได้ 10 นาที ไม่กระทบ Elo", "เข้าห้องไม่ได้ ตรวจสอบรหัสหรือขอคำเชิญใหม่", "เพื่อน", "เข้าร่วม"], "ja": ["ルームコード", "コードをコピー", "コピーしました", "7文字のコードを共有してください。有効期限は10分でレートは変わりません。", "ルームに入れません。コードを確認するか、招待を送り直してもらってください。", "フレンド", "参加"], "ko": ["방 코드", "코드 복사", "복사됨", "7자리 코드를 공유하세요. 10분 동안 유효하며 점수는 바뀌지 않습니다.", "방에 입장할 수 없습니다. 코드를 확인하거나 새 초대를 요청하세요.", "친구", "참여"], "zh-Hans": ["房间码", "复制房间码", "已复制", "分享 7 位房间码，10 分钟内有效。友谊赛不影响积分。", "房间不可用。请检查房间码或索取新邀请。", "好友", "加入"], "zh-Hant": ["房間代碼", "複製房間代碼", "已複製", "分享 7 位房間代碼，10 分鐘內有效。友誼賽不影響積分。", "無法進入房間。請確認代碼或索取新邀請。", "好友", "加入"]};
 const key=navigator.languages.map(t=>[t,t.startsWith('zh')?(/Hant|TW|HK/.test(t)?'zh-Hant':'zh-Hans'):t.startsWith('pt')?'pt-BR':t.split('-')[0]]).flat().find(k=>strings[k])||'en';
 document.documentElement.lang=key;document.documentElement.dir=key==='ar'?'rtl':'ltr';
-const [label,copy,done,info,invalid,friend,join]=strings[key],q=new URLSearchParams(location.search),v=q.get('code')||'',el=id=>document.getElementById(id);
-if(q.size===1 && /^[0-9a-f]{7}$/i.test(v)){
+const [label,copy,done,info,invalid,friend,join]=strings[key],q=new URLSearchParams(location.search),pathCode=location.pathname.match(/^\/([0-9a-f]{7})$/i)?.[1],v=pathCode||q.get('code')||'',el=id=>document.getElementById(id);
+const ru=key==='ru';
+if(ru){
+ el('help').textContent='Поддержка';
+ el('availability').textContent='Скоро на iPhone';
+ document.querySelectorAll('footer a').forEach((a,i)=>a.textContent=['Конфиденциальность','Удаление аккаунта','Контакты'][i]);
+}
+if(location.pathname==='/' && !q.size){
+ if(ru){el('label').textContent='Одно поле. Два пути.';el('info').textContent='Доберитесь до противоположного края первым. Двигайте фишку или ставьте стены, чтобы изменить маршрут соперника.'}
+}else if(((location.pathname==='/' && q.size===1) || (pathCode && !q.size)) && /^[0-9a-f]{7}$/i.test(v)){
+ el('code').hidden=false;
+ el('copy').setAttribute('aria-live','polite');
 el('label').textContent=label;el('code').textContent=v.toUpperCase();el('info').textContent=info+' · '+friend+' → '+join;
 if(navigator.clipboard){let b=el('copy');b.hidden=false;b.textContent=copy;b.onclick=async()=>{try{await navigator.clipboard.writeText(v.toUpperCase());b.textContent=done}catch{const r=document.createRange();r.selectNodeContents(el('code'));getSelection().removeAllRanges();getSelection().addRange(r)}}}
-}else el('label').textContent=invalid
-</script></html>
+}else {el('label').textContent=invalid;el('info').textContent=''}
+</script></body></html>
