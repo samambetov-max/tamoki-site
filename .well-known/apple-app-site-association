@@ -1,1 +1,1 @@
-{"applinks":{"details":[{"appIDs":["697B3374CA.com.pairo.rift"],"components":[{"/":"/","?":{"code":"???????"}},{"/":"/???????"}]}]}}
+{"applinks":{"details":[{"appIDs":["697B3374CA.com.pairo.rift"],"components":[{"/":"/","?":{"code":"???????"}},{"/":"/privacy","exclude":true},{"/":"/support","exclude":true},{"/":"/???????"}]}]}}
