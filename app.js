@@ -11,7 +11,7 @@ if(room&&languages.includes(key)&&key!==page&&(path==='/'||short)&&!location.has
  document.documentElement.lang=key
  fetch('/'+key+'/').then(r=>r.text()).then(html=>{
  const langPage=new DOMParser().parseFromString(html,'text/html')
- for(const selector of ['nav a','footer','#back'])document.querySelector(selector).replaceWith(langPage.querySelector(selector))
+ for(const selector of ['nav a:last-child','footer','#back'])document.querySelector(selector).replaceWith(langPage.querySelector(selector))
  }).catch(()=>{})
 }
 if(path==='/'&&!room&&languages.includes(key)&&key!=='en')location.replace('/'+key+'/'+location.hash)
@@ -49,3 +49,43 @@ el('share').onclick=async()=>{
  else{await navigator.clipboard.writeText(url);el('share').textContent=ui[2]}}
  catch(e){if(e.name!=='AbortError')el('share').textContent=url}
 }
+
+if(!room){
+const menu=el('menu'),label=menu.ariaLabel,nav=el('links'),links=[...nav.querySelectorAll('a[href^="#"]')]
+function toggle(on){
+ menu.setAttribute('aria-expanded',String(on))
+ menu.ariaLabel=on?menu.dataset.close:label
+ menu.textContent=on?'×':'☰'
+ nav.classList.toggle('open',on)
+}
+menu.onclick=()=>{toggle(!nav.classList.contains('open'));if(nav.classList.contains('open'))links[0].focus()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){toggle(false);menu.focus()}})
+document.addEventListener('click',e=>{if(e.target!==menu)toggle(false)})
+document.addEventListener('focusin',e=>{if(!e.target.closest('header'))toggle(false)})
+function active(){let key=links.filter(a=>document.querySelector(a.hash).getBoundingClientRect().top<innerHeight*.48).pop()
+for(let a of links)if(a===key)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
+addEventListener('scroll',active,{passive:true});active()
+for(let b of document.querySelectorAll('#rivals button'))b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')
+const mini=el('mini'),steps=[...el('steps').children]
+steps.forEach((b,i)=>b.onclick=()=>{
+ for(let c of steps)c.setAttribute('aria-pressed',String(b===c))
+ mini.dataset.step=i
+ mini.style.setProperty('--x','0%')
+ mini.classList.remove('go')
+ void mini.offsetWidth
+ mini.classList.add('go')
+ el('hint').textContent=i?b.textContent.slice(3):hint
+})
+const hint=el('hint').textContent
+for(const [i,b] of [...mini.querySelectorAll('button')].entries())b.onclick=()=>{
+ mini.dataset.step='done';mini.style.setProperty('--x',[-100,100,0][i]+'%')
+ mini.style.setProperty('--y',i===2?'-100%':'0%')
+ el('hint').textContent=b.ariaLabel
+ steps[0].focus({preventScroll:true})
+}
+let ob=new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('seen',e.isIntersecting)))
+document.querySelectorAll('figure,.secret,#mini,#review').forEach(e=>ob.observe(e))
+document.onvisibilitychange=()=>document.body.classList.toggle('paused',document.hidden)
+}
+if(room)document.querySelector('.brand').href='/'+page+'/'
+else document.querySelector('.brand').href='#top'
